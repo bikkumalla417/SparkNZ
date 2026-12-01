@@ -1,2 +1,2 @@
 # SparkNZ
-Test Repository
+Test Repository is updated from vscode
