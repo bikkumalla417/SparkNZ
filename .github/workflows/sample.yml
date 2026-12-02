@@ -27,7 +27,7 @@ jobs:
         uses: cyberark/conjur-action@v2.1.1
         with:
           url: https://sparknz.secretsmgr.cyberark.cloud/api
-          account: sparknz
+          account: conjur
           authn_id: gitHub_IAM
           audience: SparkIAMTeam
           host_id: data/PingIAM
