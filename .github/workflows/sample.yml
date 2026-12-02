@@ -29,7 +29,20 @@ jobs:
       # ...
       - name: Checkout Repository Code
         uses: actions/checkout@v4
-        
+
+      # Step to fetch and print the OIDC id_token
+      - name: Fetch and Print OIDC Token
+        run: |
+          ID_TOKEN=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=conjur" | jq -r .value)
+          
+          # GitHub masks raw tokens with '***', so we decode the payload to view the claims
+          echo "=== Decoded JWT Claims ==="
+          echo "$ID_TOKEN" | cut -d '.' -f2 | base64 -d 2>/dev/null | jq .
+          
+          # Optional: Base64 encode the full token if you need to copy/paste it without GitHub masking it
+          # echo "=== Base64 Encoded Full Token ==="
+          # echo "$ID_TOKEN" | base64 -w 0
+          
       - name: Import Secrets using CyberArk Conjur Secret Fetcher
         uses: cyberark/conjur-action@v2.1.1
         with:
