@@ -27,7 +27,7 @@ jobs:
         uses: cyberark/conjur-action@v2.1.1
         with:
           url: https://sparknz.secretsmgr.cyberark.cloud/api
-          account: conjur
+          account: sparknz
           authn_id: gitHub_IAM
           audience: SparkIAMTeam
           secrets: data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/username|username;data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/password|password
