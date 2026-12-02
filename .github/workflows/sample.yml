@@ -34,9 +34,9 @@ jobs:
         uses: cyberark/conjur-action@v2.1.1
         with:
           url: https://sparknz.secretsmgr.cyberark.cloud/api
-          account: sparknz
+        #  account: sparknz
           authn_id: gitHub_IAM
-        #  host_id: data/PingIAM
+          host_id: data/PingIAM
           secrets: data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/username;data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/password
 
       # Runs a single command using the runners shell
