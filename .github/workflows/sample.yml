@@ -29,7 +29,7 @@ jobs:
           url: https://sparknz.secretsmgr.cyberark.cloud/api
           account: conjur
           authn_id: gitHub_IAM
-          audience: conjur
+          audience: SparkIAMTeam
           secrets: data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/username|username;data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/password|password
 
       # Runs a single command using the runners shell
