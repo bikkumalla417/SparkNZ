@@ -50,15 +50,15 @@ jobs:
           account: conjur
           authn_id: gitHub_IAM
          # host_id: data/PingIAM
-          secrets: data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/username;data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/password
+          secrets: data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/username|MY_USERNAME;data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/password
 
       - name: Verify secret value (Debugging only)
         run: |
           # Option 1: Base64 encode the secret so GitHub doesn't mask it
-          echo "Base64: $(echo -n "$username" | base64)"
+          echo "Base64: $(echo -n "$MY_USERNAME" | base64)"
           
           # Option 2: Add spaces between characters
-          echo "Spaced: $(echo "$username" | sed 's/./& /g')"
+          echo "Spaced: $(echo "$MY_USERNAME" | sed 's/./& /g')"
       # Runs a single command using the runners shell
       - name: Run a one-line script
         run: echo Hello, world!
