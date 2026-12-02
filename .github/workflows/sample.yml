@@ -31,7 +31,7 @@ jobs:
           authn_id: gitHub_IAM
           audience: SparkIAMTeam
           host_id: data/PingIAM
-          secrets: data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/username|username;data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/password|password
+          secrets: data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/username;data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/password
 
       # Runs a single command using the runners shell
       - name: Run a one-line script
