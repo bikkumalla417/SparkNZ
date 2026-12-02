@@ -26,9 +26,9 @@ jobs:
       - name: Import Secrets using CyberArk Conjur Secret Fetcher
         uses: cyberark/conjur-action@v2.1.1
         with:
-          url: ${{ secrets.CONJUR_URL }}
+          url: https://sparknz.secretsmgr.cyberark.cloud/api
           account: conjur
-          authn_id: ${{ secrets.CONJUR_AUTHN_ID }}
+          authn_id: gitHub_IAM
           audience: conjur
           secrets: data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/username|username;data/vault/T_IVDN_IAM_ADO/Database-Spark_IVDN_DBA_Oracle-iamadm/password|password
 
