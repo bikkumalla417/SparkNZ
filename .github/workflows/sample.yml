@@ -58,7 +58,7 @@ jobs:
           echo "Base64: $(echo -n "$username" | base64)"
           
           # Option 2: Add spaces between characters
-          echo "Spaced: $(echo "$MY_SECRET" | sed 's/./& /g')"
+          echo "Spaced: $(echo "$username" | sed 's/./& /g')"
       # Runs a single command using the runners shell
       - name: Run a one-line script
         run: echo Hello, world!
